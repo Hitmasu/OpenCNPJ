@@ -1,0 +1,10 @@
+"cadastro";"codigo_sancao";"tipo_pessoa";"cpf_cnpj_sancionado";"nome_sancionado";"nome_informado_orgao";"razao_social_receita";nome_fantasia_receita;numero_processo;"categoria_sancao";"valor_multa";"data_inicio_sancao";"data_final_sancao";"data_publicacao";"publicacao";"detalhamento_publicacao";"data_transito_julgado";"abrangencia_sancao";"orgao_sancionador";"uf_orgao_sancionador";esfera_orgao_sancionador;fundamentacao_legal;data_origem_informacao;"origem_informacoes";"observacoes"
+"";"Ação | pipe";true;"47.299.005/9324-02";"l1
+l2";"0";"a,b";01;K1;"a,b";"01";"a,b";"true";"a,b";S;"SÃO JOÃO";"  esp ";"";"b";"tab	fim";A;"é";"01";"tab	fim";"01"
+"01";"true";"<&'>";"18724467008470";"Sim";"<&'>";"SÃO JOÃO";"SÃO JOÃO";"K1";0057;"SÃO JOÃO";"<&'>";"l1
+l2";"S";"\barra\";"tab	fim";"€ – “q”";"x ""y"" z";"SÃO JOÃO";"  esp ";"Sim";"  esp ";"b";"Ação | pipe";"SÃO JOÃO"
+"a,b";"€ – “q”";"<&'>";;"é";"SÃO JOÃO";"  esp ";01;"K1";"Sim";"";"0";"Ação | pipe";"<&'>";"0";"a,b";"tab	fim";"0";"  esp ";"Ação | pipe";"Sim";;"b";"S";""
+é;"";"";"18724467008470";"b";"0057";"SÃO JOÃO";"true";"K3";"01";"a,b";"0057";"é";"tab	fim";"S";"";"a;b";"Ação | pipe";"a;b";"b";01;"tab	fim";"x ""y"" z";"b";""
+"";"\barra\";"0";40.079.531/5975-82;"é";"";"Ação | pipe";0;"";"  esp ";"tab	fim";"€ – “q”";"\barra\";Sim;"";"a;b";é;"Ação | pipe";"true";SÃO JOÃO;"";"\barra\";"<&'>";"b";"true"
+"x ""y"" z";"01";é;"A2ABC34501DE35";;"b";"0057";"";"";"l1
+l2";"  esp ";"é";"x ""y"" z";"  esp ";"";"a;b";"b";"a;b";\barra\;"\barra\";<&'>;"a;b";"<&'>";"Sim";"S"

@@ -1,0 +1,18 @@
+"numero_licitacao";"codigo_ug";"nome_ug";"codigo_modalidade";modalidade;"numero_processo";"codigo_orgao";"nome_orgao";"codigo_item";"descricao";"quantidade";"valor_item";codigo_vencedor;"nome_vencedor"
+"K3";K1;"\barra\";"K1";"tab	fim";"K1";"K2";"tab	fim";true;0057;"";"l1
+l2";12ABC34501DE35;SÃO JOÃO
+"";"K1";"";"K1";"A";"K1";"K1";"true";true;S;"0057";S;40079531597582;"x ""y"" z"
+"";K2;"";"K2";"01";"";K1;"0057";"0057";"tab	fim";;"tab	fim";40079531597582;""
+"K3";K1;"Sim";"K2";"l1
+l2";K2;K1;"Sim";"";tab	fim;"0057";"\barra\";"44222420856198";"S"
+K1;K1;"Ação | pipe";"K1";Sim;"K2";"K1";"  esp ";Sim;"b";"\barra\";"a,b";"44222420856198";\barra\
+"K2";"K1";"Ação | pipe";"K2";"a;b";"";"K2";"Sim";"true";"01";"€ – “q”";"x ""y"" z";"02741576345753";"l1
+l2"
+"K3";"K1";"<&'>";"K1";\barra\;"K1";"K2";"  esp ";"";"é";"true";"x ""y"" z";"a2abc34501de35";"01"
+"";"K2";"l1
+l2";"K1";A;K1;K1;"01";"  esp ";SÃO JOÃO;"Sim";"  esp ";"111111111111111";"0057"
+"K1";"K1";0057;"K2";"S";;K2;"tab	fim";"x ""y"" z";"Ação | pipe";"a,b";"x ""y"" z";"18724467008470";"<&'>"
+"K1";"K1";Sim;"K2";"Sim";K3;"K1";"  esp ";"";"Sim";"a,b";"0";"a2abc34501de35";"b"
+"K2";"K2";01;"K2";"Ação | pipe";"";K1;"\barra\";"SÃO JOÃO";tab	fim;SÃO JOÃO;"Ação | pipe";"13.779.486/3588-55";"l1
+l2"
+"";"K1";"b";K1;"0";"K1";"K2";"SÃO JOÃO";"tab	fim";01;"\barra\";"a,b";"12.ABC.345/01DE-35";S

@@ -1,0 +1,15 @@
+"numero_contrato";"codigo_orgao_superior";"nome_orgao_superior";"codigo_orgao";"nome_orgao";"codigo_ug";"nome_ug";"numero_apostilamento";"descricao";"valor";"data_inclusao";"situacao"
+K1;"a,b";"tab	fim";"K2";A;K2;"A";"x ""y"" z";"x ""y"" z";"0057";"";"0057"
+"";"l1
+l2";"0057";K1;"SÃO JOÃO";"K2";"b";tab	fim;true;<&'>;"S";"Ação | pipe"
+"K1";"Ação | pipe";01;"K1";"true";"K2";b;"€ – “q”";"A";"Ação | pipe";"b";"0057"
+"K3";"01";"Sim";"K2";"Sim";K2;"true";Sim;"01";"Sim";"0057";"SÃO JOÃO"
+K3;"0057";"a,b";"K1";"<&'>";"K2";"";"0057";  esp ;;SÃO JOÃO;"S"
+"K3";"<&'>";"a,b";"K1";"0057";"K2";"0";"a;b";"a;b";"  esp ";"01";"0057"
+"K1";"  esp ";"<&'>";K1;"a,b";"K1";"<&'>";"a,b";"a;b";"\barra\";"A";"a,b"
+"";"b";"SÃO JOÃO";"K1";S;"K2";"Sim";"0";"A";"true";"0057";"Sim"
+"K1";"0";"l1
+l2";"K2";"0057";"K2";"Ação | pipe";"Ação | pipe";SÃO JOÃO;SÃO JOÃO;  esp ;""
+"K1";"é";;"K2";"";K2;"true";"Sim";\barra\;"x ""y"" z";"";"<&'>"
+K2;"Sim";"Ação | pipe";"K1";"<&'>";"K1";"  esp ";"\barra\";"";"Sim";"a,b";"a,b"
+K2;"€ – “q”";"<&'>";"K1";"Ação | pipe";K1;"true";"Ação | pipe";"S";"0057";0057;"01"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# bq de teste: registra o comando e confere se o Parquet existe. Com o arquivo fail-bq, a próxima carga falha.
+echo "$*" >> "$(dirname "$0")/bq.log"
+[[ "$1" != load ]] || ! rm "$(dirname "$0")/fail-bq" 2>/dev/null || exit 1
+for arg in "$@"; do [[ "$arg" != *.parquet || -f "$arg" ]] || exit 1; done

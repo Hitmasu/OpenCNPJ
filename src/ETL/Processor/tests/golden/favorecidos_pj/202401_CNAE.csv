@@ -1,0 +1,14 @@
+"cod_secao";"desc_secao";"cod_subclasse";"desc_subclasse"
+"true";"Ação | pipe";K3;SÃO JOÃO
+"l1
+l2";"SÃO JOÃO";"K1";"\barra\"
+"Ação | pipe";<&'>;"K2";"x ""y"" z"
+"€ – “q”";"0";"K2";
+"";<&'>;"K2";"a,b"
+"A";"<&'>";"";"0"
+"01";"a,b";"";"01"
+"Sim";"";"";"\barra\"
+"x ""y"" z";"a,b";"";""
+"é";0;"K1";""
+"";"tab	fim";"K2";"0057"
+SÃO JOÃO;"SÃO JOÃO";K3;"a,b"

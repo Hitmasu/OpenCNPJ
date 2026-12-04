@@ -1,0 +1,17 @@
+"codigo_orgao";"nome_orgao";"codigo_ug";"nome_ug";numero_contrato;"codigo_item";"descricao_item";"descricao_complementar";quantidade;"valor_item"
+"K1";"Ação | pipe";"K1";\barra\;"K2";"S";"a,b";"x ""y"" z";"01";S
+"K2";"";"K1";"l1
+l2";"K1";"€ – “q”";"0";"";"A";"x ""y"" z"
+"K1";"  esp ";"K2";"true";"K2";"€ – “q”";"SÃO JOÃO";"x ""y"" z";"€ – “q”";"true"
+"K1";"<&'>";K2;"Sim";"K2";true;"l1
+l2";;"";"l1
+l2"
+"K2";"\barra\";"K2";"<&'>";"";"";<&'>;"  esp ";"A";"x ""y"" z"
+K2;SÃO JOÃO;"K2";"€ – “q”";"K2";"";"";"S";"Sim";tab	fim
+"K2";"tab	fim";"K1";"01";"K2";"a;b";0;"<&'>";"A";"a;b"
+"K2";€ – “q”;"K2";"\barra\";"";;"S";"";"S";"SÃO JOÃO"
+"K1";"0";"K2";"x ""y"" z";"K3";"01";"";"  esp ";"l1
+l2";"0057"
+K2;"";K1;"a;b";"";"\barra\";"tab	fim";"Sim";"€ – “q”";"A"
+K1;"true";K2;"x ""y"" z";"K2";"";"tab	fim";"S";"a;b";"Ação | pipe"
+"K1";"";"K1";"S";"";"Sim";"0";"a;b";  esp ;"x ""y"" z"

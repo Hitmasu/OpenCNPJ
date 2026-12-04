@@ -9,27 +9,13 @@
     "Executable": "rclone",
     "RemoteBase": "Opencnpj:opencnpj/files",
     "Transfers": 4,
-    "MaxConcurrentUploads": 1,
-    "BufferSize": "16M",
     "UploadVerificationRetries": 3,
     "UploadVerificationDelaySeconds": 15,
     "CommandTimeoutSeconds": 21600
   },
-  "DuckDb": {
-    "UseInMemory": false,
-    "ThreadsPragma": 1,
-    "MemoryLimit": "4GB",
-    "EngineThreads": 1,
-    "PreserveInsertionOrder": false,
-    "PartitionedWriteMaxOpenFiles": 16
-  },
   "Shards": {
     "PrefixLength": 3,
-    "RemoteDir": "shards",
-    "MaxParallelProcessing": 1,
-    "QueryBatchSize": 1,
-    "QueryRangeFanOut": 5,
-    "QsaMaterializationRangeFanOut": 2
+    "MaxParallelProcessing": 1
   },
   "Downloader": {
     "ParallelDownloads": 2,
@@ -62,11 +48,7 @@
       "convenios",
       "emendas_parlamentares",
       "emendas_documentos"
-    ],
-    "DuckDbThreads": 1,
-    "DuckDbMemoryLimit": "512MB",
-    "DuckDbMaxTempDirectorySize": "20GB",
-    "ProcessingPartitions": 64
+    ]
   },
   "BigQuery": {
     "Enabled": false,
@@ -74,10 +56,6 @@
     "Dataset": "public",
     "TablePrefix": "",
     "Location": "",
-    "BqExecutable": "bq",
-    "KeepStagingTables": false,
-    "CompactionThreads": 1,
-    "CompactionMemoryLimit": "4GB",
-    "CompactionMaxTempDirectorySize": "100GB"
+    "BqExecutable": "bq"
   }
 }

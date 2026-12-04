@@ -1,0 +1,27 @@
+[package]
+name = "opencnpj-etl"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1"
+arrow-array = "57"
+arrow-buffer = "57"
+arrow-cast = "57"
+arrow-schema = "57"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+jiff = { version = "0.2", features = ["tzdb-bundle-always"] }
+lz4_flex = { version = "0.11", default-features = false, features = ["std"] }
+md-5 = "0.10"
+memchr = "2"
+parquet = { version = "57", default-features = false, features = ["arrow", "zstd"] }
+roxmltree = "0.20"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+ureq = { version = "2", default-features = false, features = ["native-certs", "tls"] }
+zip = { version = "2", default-features = false, features = ["deflate-flate2", "flate2"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

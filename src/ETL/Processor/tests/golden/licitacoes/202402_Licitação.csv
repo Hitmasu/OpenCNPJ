@@ -1,0 +1,15 @@
+"numero_licitacao";"codigo_ug";"nome_ug";"codigo_modalidade";"modalidade";"numero_processo";"objeto";"situacao";"codigo_orgao_superior";"nome_orgao_superior";"codigo_orgao";"nome_orgao";"uf";municipio;"data_resultado";data_abertura;"valor"
+"K3";"K1";"0057";"K1";"0";"K3";"";Sim;"a;b";"S";K2;"";"true";"a,b";"b";"€ – “q”";"a,b"
+"K1";"K1";"\barra\";"K1";"a;b";K3;"A";"x ""y"" z";"Sim";"tab	fim";"K2";é;"Sim";"<&'>";S;"<&'>";"<&'>"
+"K1";K2;"0057";"K1";"<&'>";"K1";"";;"a,b";;"K2";"€ – “q”";"x ""y"" z";"01";"S";"Ação | pipe";
+"K3";"K1";"Sim";"K2";"a;b";"K2";"tab	fim";;"";"";"K2";true;"l1
+l2";"  esp ";SÃO JOÃO;"x ""y"" z";"a;b"
+"K1";K2;"";K1;"\barra\";K1;"Sim";"01";"Ação | pipe";"true";"K1";"";"0";"a;b";"a,b";<&'>;"true"
+"";K1;;K2;0;;"true";"0";"a,b";"Sim";"K2";"0057";;"A";"S";"0";"x ""y"" z"
+"";"K1";"01";"K1";"a,b";"";"S";"€ – “q”";"tab	fim";"";K2;  esp ;"01";"  esp ";€ – “q”;"a;b";"tab	fim"
+"K2";"K2";"";"K1";"a,b";;"x ""y"" z";"a,b";"0057";"a,b";"K2";"";"x ""y"" z";"S";"b";"a;b";"SÃO JOÃO"
+"K1";K2;"";"K1";"A";"K1";"Sim";"01";"é";Sim;"K1";;"a,b";"";"true";"S";é
+"K2";"K2";"Ação | pipe";K2;"b";"K3";"\barra\";"  esp ";"é";"  esp ";K2;"A";"a;b";"Sim";"01";"tab	fim";0
+"";"K2";"0057";"K2";"x ""y"" z";"K2";"";"\barra\";"tab	fim";"  esp ";K1;"é";"0057";"\barra\";"0057";"x ""y"" z";"SÃO JOÃO"
+K1;"K1";"S";"K1";"tab	fim";"K2";"l1
+l2";"€ – “q”";"x ""y"" z";"SÃO JOÃO";"K2";"0";"S";"tab	fim";;;"01"

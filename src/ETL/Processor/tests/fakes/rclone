@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# rclone de teste: o storage é uma pasta local. Com o arquivo fail-download, um download de pasta cai no meio.
+set -euo pipefail
+echo "$*" >> "$(dirname "$0")/rclone.log"
+paths=()
+for arg in "$@"; do [[ "$arg" == --* ]] || paths+=("$arg"); done
+set -- "${paths[@]}"
+case "$1" in
+  cat) [[ -f "$2" ]] || exit 3; cat "$2" ;;
+  copyto) mkdir -p "$(dirname "$3")"; cp "$2" "$3" ;;
+  copy)
+    mkdir -p "$3"
+    names="$(cat)"
+    for name in ${names:-$(ls "$2")}; do
+      cp "$2/$name" "$3/$name"
+      [[ -n "$names" ]] || ! rm "$(dirname "$0")/fail-download" 2>/dev/null || exit 1
+    done ;;
+  purge) [[ -d "$2" ]] || exit 3; rm -r "$2" ;;
+  check) while read -r name || [[ -n "$name" ]]; do [[ -f "$3/$name" ]] || exit 1; done ;;
+  *) exit 2 ;;
+esac

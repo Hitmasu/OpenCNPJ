@@ -1,11 +1,9 @@
 .git
 .gitignore
-**/bin
-**/obj
+**/target
 **/node_modules
 **/.wrangler
 **/coverage
-**/TestResults
 
 # Local environment and credential files must never enter the Docker build context.
 **/.env

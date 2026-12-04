@@ -1,0 +1,14 @@
+"cnpj";"razao_social";"nome_fantasia";"cod_cnae";"cod_natureza_juridica";"tipo_pessoa";"logradouro";numero;"complemento";"cep";"bairro";"municipio";"uf"
+"12345";"<&'>";"01";K1;"";"true";"SÃO JOÃO";"true";01;"l1
+l2";"0";"";S
+"40079531597582";"l1
+l2";"true";"";;"tab	fim";"0";"tab	fim";"";"01";"01";Ação | pipe;"Ação | pipe"
+"";"a;b";"é";"K2";"K2";"A";"01";"a,b";"";<&'>;A;"A";
+"A2.ABC.345/01DE-35";"a,b";"a;b";"K3";"K1";"Ação | pipe";"x ""y"" z";tab	fim;"€ – “q”";"A";"x ""y"" z";"x ""y"" z";"a,b"
+"44222420856198";"é";"";"K3";"";"";\barra\;S;"S";"b";"";"€ – “q”";"  esp "
+"12ABC34501DE35";\barra\;"<&'>";"";"K1";"€ – “q”";"SÃO JOÃO";"l1
+l2";;"€ – “q”";"A";"A";"€ – “q”"
+02741576345753;"0";"0057";"K3";K2;"";"01";;"0057";"l1
+l2";0057;"Sim";"x ""y"" z"
+"18724467008470";"tab	fim";"b";"K2";;"0057";"l1
+l2";"S";"b";"<&'>";"  esp ";"€ – “q”";"true"
