@@ -1,0 +1,16 @@
+numero_licitacao;"codigo_ug";"nome_ug";"codigo_modalidade";"modalidade";"numero_processo";"codigo_empenho";"data_emissao";observacao;"valor_empenho"
+"K3";K1;"SÃO JOÃO";"K1";Ação | pipe;"K1";"SÃO JOÃO";"";"Ação | pipe";"a,b"
+"K3";"K2";"";"K1";"";"K1";"A";"Sim";"";"0"
+"";"K2";"<&'>";K1;"  esp ";;"tab	fim";"Sim";"tab	fim";"€ – “q”"
+"";"K1";"a,b";K1;"€ – “q”";"K2";"";"";"S";""
+"K1";"K1";"Ação | pipe";K2;;"K2";"SÃO JOÃO";"";"  esp ";Ação | pipe
+"";"K1";"0057";"K2";"x ""y"" z";"K2";"x ""y"" z";A;\barra\;"tab	fim"
+"K1";K1;"01";"K1";"l1
+l2";"K3";"01";"01";"Sim";
+"K1";"K2";"0057";"K2";"x ""y"" z";K2;"Ação | pipe";b;"tab	fim";"x ""y"" z"
+"";"K1";Sim;"K2";"l1
+l2";"K1";A;"<&'>";"é";"a,b"
+"K3";"K2";"tab	fim";"K2";"0";K1;"l1
+l2";0;"tab	fim";"true"
+"";"K2";"";"K1";"Sim";"K3";"";"a;b";€ – “q”;"0"
+K2;"K1";"a,b";"K1";"x ""y"" z";"K3";"";"<&'>";"b";"a,b"

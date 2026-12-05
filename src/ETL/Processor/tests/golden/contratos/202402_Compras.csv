@@ -1,0 +1,12 @@
+"numero_contrato";"objeto";fundamento_legal;"modalidade";situacao;"codigo_orgao_superior";"nome_orgao_superior";"codigo_orgao";"nome_orgao";"codigo_ug";"nome_ug";"data_assinatura";"data_publicacao";"data_inicio";data_fim;"codigo_contratado";"nome_contratado";"valor_inicial";valor_final;"numero_licitacao";"codigo_ug_licitacao";"nome_ug_licitacao";"codigo_modalidade_licitacao";"modalidade_licitacao"
+"";"01";"0057";"l1
+l2";"a;b";"a,b";"A";"K2";"  esp ";"K2";"€ – “q”";"Ação | pipe";S;"A";0;"13779486358855";"S";"b";"true";"K3";"0057";"01";"A";
+"K1";\barra\;"a;b";"Sim";"A";"l1
+l2";;K2;SÃO JOÃO;"K1";"<&'>";"S";A;;SÃO JOÃO;A2.ABC.345/01DE-35;"S";"0";"S";"K3";"";"Ação | pipe";"a,b";"01"
+"K1";"Ação | pipe";"A";"é";"01";"01";"Ação | pipe";"K2";"";K1;"01";"<&'>";"01";"SÃO JOÃO";"";12.ABC.345/01DE-35;"\barra\";<&'>;"  esp ";"K1";Ação | pipe;"Sim";"€ – “q”";\barra\
+"K2";"0";S;"A";"  esp ";"a,b";"";"K1";"€ – “q”";K1;0057;"0057";  esp ;"";"  esp ";47299005932402;"A";"a;b";"A";"";"true";Sim;"01";€ – “q”
+K1;"SÃO JOÃO";"S";"S";"Ação | pipe";"tab	fim";SÃO JOÃO;"K1";"l1
+l2";"K2";"01";"";"S";"é";<&'>;"A2.ABC.345/01DE-35";\barra\;"  esp ";"Sim";"K3";"Ação | pipe";"Sim";"0057";tab	fim
+"";"<&'>";"Ação | pipe";"0057";"A";"";"l1
+l2";K1;"a;b";"K2";"0";"01";b;A;"";"13779486358855";"\barra\";"a;b";"l1
+l2";"K2";"01";"A";"true";"x ""y"" z"

@@ -1,48 +1,5 @@
 # Build results
-[Dd]ebug/
-[Dd]ebugPublic/
-[Rr]elease/
-[Rr]eleases/
-x64/
-x86/
-[Ww][Ii][Nn]32/
-[Aa][Rr][Mm]/
-[Aa][Rr][Mm]64/
-bld/
-[Bb]in/
-[Oo]bj/
-[Ll]og/
-[Ll]ogs/
-extracted_data/
-
-# .NET Core
-project.lock.json
-project.fragment.lock.json
-artifacts/
-
-# ASP.NET Scaffolding
-ScaffoldingReadMe.txt
-
-# NuGet Packages
-*.nupkg
-*.snupkg
-
-# Others
-~$*
-*~
-CodeCoverage/
-
-# MSBuild Binary and Structured Log
-*.binlog
-
-# MSTest test Results
-[Tt]est[Rr]esult*/
-[Bb]uild[Ll]og.*
-
-# NUnit
-*.VisualState.xml
-TestResult.xml
-nunit-*.xml
+target/
 
 # IDE and OS files
 .DS_Store
@@ -75,12 +32,7 @@ temp/
 src/Worker/assets/
 src/Worker/.wrangler/
 src/Worker/src/generated-runtime-info.ts
-src/ETL/Processor/*.nettrace
-src/ETL/Processor/*.speedscope.json
-src/ETL/Processor/cnpj.duckdb
 src/ETL/Processor/cnpj_shards/
 src/ETL/Processor/downloads/
-src/ETL/Processor/hash_cache/
 src/ETL/Processor/extracted_data/
 src/ETL/Processor/parquet_data/
-src/ETL/Processor/temp/

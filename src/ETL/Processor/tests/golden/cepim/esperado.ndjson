@@ -1,0 +1,5 @@
+{"updated_at":"2026-12-03T10:20:30.1234567-03:00","impedimentos":[{"nome_entidade":"S","numero_convenio":"","orgao_concedente":"\\barra\\","motivo":"b"}],"cnpj":"13779486358855"}
+{"updated_at":"2026-12-03T10:20:30.1234567-03:00","impedimentos":[{"nome_entidade":"\u003C\u0026\u0027\u003E","numero_convenio":"K1","orgao_concedente":"a;b","motivo":"0057"}],"cnpj":"18724467008470"}
+{"updated_at":"2026-12-03T10:20:30.1234567-03:00","impedimentos":[{"nome_entidade":"\u007F","numero_convenio":"K3","orgao_concedente":"a;b","motivo":"A"}],"cnpj":"44222420856198"}
+{"updated_at":"2026-12-03T10:20:30.1234567-03:00","impedimentos":[{"nome_entidade":"a;b","numero_convenio":"K1","orgao_concedente":"a;b","motivo":"a,b"}],"cnpj":"02741576345753"}
+{"updated_at":"2026-12-03T10:20:30.1234567-03:00","impedimentos":[{"nome_entidade":"true","numero_convenio":"","orgao_concedente":"","motivo":"b"}],"cnpj":"40079531597582"}

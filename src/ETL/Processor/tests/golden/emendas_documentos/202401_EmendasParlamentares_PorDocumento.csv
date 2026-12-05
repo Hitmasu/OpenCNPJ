@@ -1,0 +1,24 @@
+codigo_emenda;"ano";"codigo_autor";"nome_autor";"numero_emenda";"possui_apoiador_solicitante";"valor_empenhado";"valor_pago";tipo_emenda;data_documento;"codigo_documento";"localidade";"uf_aplicacao";municipio_aplicacao;"codigo_ibge";"fase_despesa";"codigo_favorecido";"favorecido";tipo_favorecido;"uf_favorecido";"municipio_favorecido";"codigo_ug";ug;codigo_unidade_orcamentaria;"unidade_orcamentaria";"codigo_orgao";orgao;"codigo_orgao_superior";orgao_superior;"codigo_grupo_despesa";"grupo_despesa";"codigo_elemento_despesa";"elemento_despesa";codigo_modalidade_aplicacao;modalidade_aplicacao;codigo_plano;"plano";"codigo_funcao";"funcao";codigo_subfuncao;"subfuncao";codigo_programa;"programa";codigo_acao;"acao";"linguagem_cidada";codigo_subtitulo;"subtitulo";"possui_convenio"
+"";"01";"SÃO JOÃO";b;"tab	fim";é;"l1
+l2";"a,b";"S";"x ""y"" z";"<&'>";"Sim";"Ação | pipe";"SÃO JOÃO";01;"\barra\";"44222420856198";"0057";"l1
+l2";"€ – “q”";"Ação | pipe";"K2";"Sim";"Sim";SÃO JOÃO;"K1";"x ""y"" z";"x ""y"" z";"S";"0";"\barra\";"x ""y"" z";"Ação | pipe";"SÃO JOÃO";"a,b";"01";"é";"<&'>";"é";"";"  esp ";"01";"a,b";"é";"x ""y"" z";"01";"tab	fim";b;"01"
+"a,b";;"x ""y"" z";"é";;"0";"";A;é;"";"0057";01;"";Sim;01;"0";"40079531597582";"SÃO JOÃO";"x ""y"" z";;"";"K2";"0057";é;;"K1";"";"b";SÃO JOÃO;"SÃO JOÃO";"";"a,b";"a;b";0057;"0057";"l1
+l2";"<&'>";A;"tab	fim";0;tab	fim;"S";"  esp ";true;"l1
+l2";"a,b";01;"l1
+l2";0
+"a;b";"  esp ";"l1
+l2";b;\barra\;"x ""y"" z";"  esp ";"<&'>";"a;b";\barra\;"01";"tab	fim";;"l1
+l2";"x ""y"" z";"\barra\";"02741576345753";"b";"";"x ""y"" z";"";"K2";"l1
+l2";"x ""y"" z";"a,b";"K1";"b";"l1
+l2";"  esp ";01;"0";"€ – “q”";"l1
+l2";"A";"€ – “q”";"S";"true";Sim;"a;b";"Ação | pipe";"";"a,b";"\barra\";"  esp ";"0057";"SÃO JOÃO";"é";"\barra\";"\barra\"
+"Sim";"x ""y"" z";"true";b;"Sim";"SÃO JOÃO";"SÃO JOÃO";"";"  esp ";"x ""y"" z";"SÃO JOÃO";"b";"01";"é";"l1
+l2";"é";"47299005932402";"0057";"S";"a;b";"01";"K2";"";"tab	fim";"€ – “q”";K1;"a;b";"tab	fim";"";"b";"a,b";"a,b";"€ – “q”";01;€ – “q”;"x ""y"" z";"0";"";"S";"\barra\";"  esp ";"a,b";01;"  esp ";"l1
+l2";"0";tab	fim;"A";""
+"01";"Sim";€ – “q”;"€ – “q”";"  esp ";"tab	fim";;"<&'>";;"€ – “q”";"SÃO JOÃO";"b";"\barra\";"a;b";"<&'>";"a;b";"40.079.531/5975-82";Ação | pipe;"";"tab	fim";"x ""y"" z";"K2";"true";é;"  esp ";"K1";"Ação | pipe";"a;b";"€ – “q”";\barra\;"\barra\";"true";"Ação | pipe";"";"";"0";"€ – “q”";"";"b";"SÃO JOÃO";"0057";"€ – “q”";"b";"";"a,b";"";"Ação | pipe";"S";"S"
+"";"l1
+l2";"l1
+l2";"";"tab	fim";"a,b";"tab	fim";"true";"a;b";\barra\;"\barra\";"S";"";"0057";"é";"SÃO JOÃO";"44222420856198";"é";"a;b";"";;"K1";"";;"l1
+l2";"K2";"0";"x ""y"" z";"l1
+l2";"l1
+l2";"tab	fim";"<&'>";"a;b";"a;b";"";"0";"\barra\";"01";é;"  esp ";SÃO JOÃO;"\barra\";"<&'>";"é";"SÃO JOÃO";"b";Sim;"€ – “q”";"  esp "

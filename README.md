@@ -4,16 +4,15 @@ Projeto aberto para baixar, processar e publicar dados públicos das empresas do
 
 ## Pastas
 
-- `src/ETL/Processor`: ETL que baixa, processa e publica dados do CNPJ.
-- `src/ETL/Tests`: testes do ETL.
-- `src/ETL/OpenCNPJ.sln`: solution do ETL.
+- `src/ETL/Processor`: ETL em Rust que baixa, processa e publica dados do CNPJ.
 - `src/Page`: página/SPA estática para consulta dos dados publicados.
 - `src/Worker`: Worker Cloudflare que lê shards publicados no R2.
 - `src/scripts`: scripts operacionais, incluindo o deploy versionado do Worker.
 
 ## Requisitos
 
-- `.NET SDK 10.0+`
+- Rust estável, com `cargo`
+- Node.js, para os scripts de deploy, o Worker e a página
 - `rclone` instalado e autenticado no seu storage (ex.: Backblaze, R2, S3, Azure Storage, ...). Por padrão o comando é `rclone`, mas `Rclone.Executable` pode apontar para um caminho absoluto.
 - `bq` instalado e autenticado somente quando `BigQuery.Enabled=true`.
 - Espaço em disco e boa conexão (a primeira execução pode levar tempo -- dias até).
@@ -26,7 +25,7 @@ O arquivo principal de configuração do ETL é `src/ETL/Processor/config.json`.
 
 | Campo | Tipo | Padrão no `config.json` | Descrição |
 |---|---|---|---|
-| `DataDir` | string | `./extracted_data` | Diretório dos CSVs extraídos e dos insumos das integrações. Também guarda o estado local das integrações em `integrations/_state`. |
+| `DataDir` | string | `./extracted_data` | Diretório dos CSVs extraídos e dos insumos das integrações. |
 | `ParquetDir` | string | `./parquet_data` | Diretório dos Parquets gerados pelo ETL e pelas integrações. É preservado pelo cleanup para permitir recomposição incremental. |
 | `OutputDir` | string | `./cnpj_shards` | Diretório dos shards, índices, ZIPs e metadados de release antes da publicação. |
 | `DownloadDir` | string | `./downloads` | Diretório dos ZIPs baixados da Receita Federal. |
@@ -38,15 +37,13 @@ O arquivo principal de configuração do ETL é `src/ETL/Processor/config.json`.
 | `Executable` | string | `rclone` | Nome ou caminho do executável do rclone. Se ausente, vazio ou só com espaços, o ETL e os scripts usam `rclone`. |
 | `RemoteBase` | string | `Opencnpj:opencnpj/files` | Remote e diretório base de publicação. Pode ser sobrescrito por `RCLONE_REMOTE`. |
 | `Transfers` | int | `4` | Número de transferências paralelas passadas para `rclone copy`. O ETL usa no mínimo `1`. |
-| `MaxConcurrentUploads` | int | `1` | Limite de uploads simultâneos coordenados pelo ETL. |
-| `BufferSize` | string | `16M` | Valor de `--buffer-size` usado no rclone. Se ausente ou vazio, o ETL usa `16M`. |
 | `UploadVerificationRetries` | int | `3` | Número de tentativas de upload com verificação de contagem/hash remoto. O ETL usa no mínimo `1`. |
 | `UploadVerificationDelaySeconds` | int | `15` | Espera, em segundos, entre tentativas de verificação/upload. O ETL usa no mínimo `1`. |
-| `CommandTimeoutSeconds` | int | `21600` (6 horas) | Tempo máximo, em segundos, de **cada** subprocesso do rclone no ETL (transferência ou verificação). Deve ser maior que zero. |
+| `CommandTimeoutSeconds` | int | `21600` (6 horas) | Tempo máximo, em segundos, de **cada** execução do rclone pelo ETL (transferência ou verificação). Deve ser maior que zero. |
 
 `Rclone.Executable` escolhe o binário do rclone. `Rclone.RemoteBase` escolhe o remote e o destino dentro do storage. São configurações diferentes.
 
-`Rclone.CommandTimeoutSeconds` limita cada execução externa do rclone no cliente .NET. Em caso de timeout, o processo e seus filhos são encerrados; operações de upload com verificação seguem o fluxo de retry já existente. Cancelamentos explícitos interrompem a operação sem retry. Para transferências grandes, ajuste o limite ao volume e à velocidade da conexão. O limite não se aplica aos comandos rclone chamados diretamente pelos scripts shell de deploy/entrypoint.
+Uma execução do rclone que passe de `Rclone.CommandTimeoutSeconds` é encerrada; os uploads seguem para a próxima tentativa. Para transferências grandes, ajuste o limite ao volume e à velocidade da conexão. O limite não se aplica aos comandos rclone chamados diretamente pelos scripts shell de deploy/entrypoint.
 
 Quando o rclone está no `PATH`, mantenha:
 
@@ -66,27 +63,14 @@ Quando ele está fora do `PATH`, configure um caminho absoluto:
 
 Com um caminho absoluto, o fluxo que usa esse `config.json` não precisa descobrir o executável pelo `PATH`. A imagem Docker continua instalando `/usr/local/bin/rclone` e expondo `rclone` no `PATH`, então a configuração padrão segue funcionando em container.
 
-### DuckDb
-
-| Campo | Tipo | Padrão no `config.json` | Descrição |
-|---|---|---|---|
-| `UseInMemory` | bool | `false` | Usa DuckDB em memória (`true`) ou arquivo local `cnpj.duckdb` (`false`). |
-| `ThreadsPragma` | int | `1` | Valor aplicado em `PRAGMA threads`; o ETL usa no mínimo `1`. |
-| `MemoryLimit` | string | `4GB` | Limite de memória do DuckDB para o processamento principal. |
-| `EngineThreads` | int | `1` | Valor aplicado em `SET threads`; o ETL usa no mínimo `1`. |
-| `PreserveInsertionOrder` | bool | `false` | Controla `preserve_insertion_order` no DuckDB. `false` reduz pressão de memória. |
-| `PartitionedWriteMaxOpenFiles` | int | `16` | Limite de arquivos abertos em escrita particionada; o ETL usa no mínimo `1`. |
-
 ### Shards
 
 | Campo | Tipo | Padrão no `config.json` | Descrição |
 |---|---|---|---|
 | `PrefixLength` | int | `3` | Quantidade de caracteres do CNPJ usada como prefixo de shard e roteamento. |
-| `RemoteDir` | string | `shards` | Subdiretório local/remoto onde os shards são organizados. |
-| `MaxParallelProcessing` | int | `1` | Orçamento de paralelismo para geração de shards. O ETL usa no mínimo `1`. |
-| `QueryBatchSize` | int | `1` | Quantidade de prefixos processados por lote de consulta. O ETL usa no mínimo `1`; se a propriedade faltar, o inicializador do código é `4`. |
-| `QueryRangeFanOut` | int | `5` | Fator de subdivisão de faixas quando uma consulta de shard estoura memória. O ETL usa no mínimo `2`. |
-| `QsaMaterializationRangeFanOut` | int | `2` | Fator de subdivisão usado na materialização de QSA durante conversão para Parquet. |
+| `MaxParallelProcessing` | int | `1` | Workers da conversão dos CSVs e da geração dos shards. O ETL usa no mínimo `1`. |
+
+Cada worker usa de 140 a 250 MB. A base de 2026-11 inteira (29,1 GB de CSV), do CSV aos 987 shards e ao ZIP, levou 41 min e no máximo 800 MB com 4 workers, em um i5-7600 com o disco limitado a 85 MB/s. Mais memória não acelera. A conversão escala com os núcleos; a geração dos shards depende da velocidade de gravação, e em HDD 2 workers já bastam.
 
 ### Downloader
 
@@ -119,10 +103,6 @@ Com um caminho absoluto, o fluxo que usa esse `config.json` não precisa descobr
 | `Enabled` | bool | `true` | Habilita as integrações do Portal da Transparência. |
 | `CatalogBaseUrl` | string | `https://portaldatransparencia.gov.br/download-de-dados` | URL base dos catálogos de download. Deve ser HTTP(S) absoluta. |
 | `EnabledDatasets` | string[] | 12 datasets | Lista de datasets habilitados. Vazio ou ausente habilita todos os datasets conhecidos. |
-| `DuckDbThreads` | int | `1` | Threads usadas no processamento DuckDB específico do Portal. |
-| `DuckDbMemoryLimit` | string | `512MB` | Limite de memória do DuckDB para módulos do Portal. |
-| `DuckDbMaxTempDirectorySize` | string | `20GB` | Limite de spill temporário do DuckDB para módulos do Portal. |
-| `ProcessingPartitions` | int | `64` | Número de partições de CNPJ usadas para projetar CSVs grandes. |
 
 Datasets aceitos em `EnabledDatasets`: `favorecidos_pj`, `ceis`, `cepim`, `cnep`, `acordos_leniencia`, `licitacoes`, `contratos`, `renuncias_fiscais`, `notas_fiscais`, `convenios`, `emendas_parlamentares` e `emendas_documentos`. Também são aceitos os slugs dos catálogos correspondentes.
 
@@ -138,10 +118,6 @@ A integração do Portal habilita 12 módulos independentes. Os módulos histór
 | `TablePrefix` | string | vazio | Prefixo opcional para tabelas finais/staging. Se informado, deve manter nomes ASCII simples. |
 | `Location` | string | vazio | Localização opcional passada como `--location` nos comandos `bq`. |
 | `BqExecutable` | string | `bq` | Nome do comando `bq`. Se ausente ou vazio, o ETL usa `bq`. |
-| `KeepStagingTables` | bool | `false` | Mantém tabelas staging após a cópia para a tabela final. Útil para depuração. |
-| `CompactionThreads` | int | `1` | Threads usadas na compactação de Parquets de integrações genéricas para BigQuery. Deve ser maior que zero. |
-| `CompactionMemoryLimit` | string | `4GB` | Limite de memória do DuckDB na compactação BigQuery. Obrigatório quando a compactação roda. |
-| `CompactionMaxTempDirectorySize` | string | `100GB` | Limite de diretório temporário do DuckDB na compactação BigQuery. Obrigatório quando a compactação roda. |
 
 Quando `BigQuery.Enabled=true`, o pipeline carrega 1 tabela por módulo: `receita`, `cno`, `rntrc` e futuras integrações que publiquem um Parquet canônico. O projeto é passado explicitamente em todos os comandos BigQuery, então o fluxo não depende do projeto default configurado no `gcloud`.
 
@@ -168,13 +144,12 @@ Não há variável de ambiente específica para `Rclone.Executable`; configure o
 
 - `downloads/YYYY-MM`: zips baixados da Receita.
 - `extracted_data/YYYY-MM`: arquivos extraídos para o mês.
-- `parquet_data/YYYY-MM`: Parquets gerados para o mês e Parquets mais recentes das integrações.
-- `parquet_data/YYYY-MM/bigquery/receita/part-*.parquet`: Parquets colunares da Receita para BigQuery, com 1 linha por CNPJ.
-- `parquet_data/YYYY-MM/integrations/{cno,rntrc}/bigquery/*.parquet`: Parquets colunares das integrações para BigQuery.
-- `parquet_data/integrations/{dataset}/segments/{YYYY|YYYY-MM}/{source_version}/part-*.parquet`: partes canônicas dos módulos históricos do Portal da Transparência.
+- `parquet_data/YYYY-MM`: Parquets da Receita gerados para o mês.
+- `parquet_data/integrations/{dataset}`: Parquets mais recentes das integrações; nos módulos históricos, em `segments/{YYYY|YYYY-MM}/{source_version}`.
+- `parquet_data/YYYY-MM/bigquery`, `parquet_data/integrations/{cno,rntrc}/bigquery` e `parquet_data/bigquery`: Parquets para o BigQuery.
 - `cnpj_shards/YYYY-MM/releases/{release_id}/shards`: shards locais `*.ndjson` e `*.index.bin` do release atual.
 
-Os artefatos locais não são apagados automaticamente, exceto quando o pipeline é executado com `--cleanup-on-success`. Nesse modo, o cleanup remove downloads, CSVs extraídos e temporários, mas preserva Parquets e releases locais para permitir recomposição incremental.
+Os artefatos locais não são apagados automaticamente, exceto quando o pipeline é executado com `--cleanup-on-success`. Nesse modo, o cleanup remove downloads e CSVs extraídos, mas preserva Parquets e releases locais para permitir recomposição incremental.
 
 ## LGPD
 
@@ -186,7 +161,19 @@ O arquivo `lgpd.json` (raiz do repositório) lista os CNPJs com dados pessoais a
 }
 ```
 
-A anonimização vale para todos os destinos da Receita (API, ZIP e BigQuery) e entra no próximo release da base. Ela se aplica só ao CNPJ exato listado: filiais precisam de entrada própria.
+A anonimização vale para todos os destinos da Receita (API, ZIP e BigQuery). Ela se aplica só ao CNPJ exato listado: filiais precisam de entrada própria.
+
+Todo release novo da base já sai com a lista aplicada. Para aplicá-la ao release que está no ar, sem refazer a base, use `src/scripts/deploy.sh --lgpd`:
+
+- Compara o `lgpd.json` com o release publicado e altera só os CNPJs divergentes; repetir o comando é seguro.
+- API: regrava o registro no shard do prefixo, completando com espaços para manter o tamanho. O índice não muda.
+- BigQuery: carrega os CNPJs em uma staging e troca as linhas com um `MERGE`.
+- ZIP: troca só os shards alterados dentro do `data.zip` e reenvia o arquivo.
+- No fim, refaz o deploy do Worker e limpa o cache da Cloudflare, para que nenhuma resposta antiga continue sendo servida.
+
+Ele precisa dos Parquets da competência publicada, então rode na máquina que gerou o release. Com Docker, pare o loop antes (um release em andamento é retomado depois), atualize a imagem com o novo `lgpd.json` e passe o argumento ao entrypoint: `docker compose run --rm <serviço> --lgpd`.
+
+Remover um CNPJ ou campo da lista só tem efeito no próximo release completo.
 
 - `razao_social` / `nome_fantasia` / `email`: ficam vazios.
 - `endereco`: `tipo_logradouro`, `logradouro`, `numero`, `complemento`, `bairro`, `cep`, `uf`, `municipio`, `codigo_municipio` e `nome_cidade_exterior` ficam vazios.
@@ -197,9 +184,8 @@ Independente da lista, o CPF que a Receita publica no fim da razão social de em
 
 ## Integrações
 
-- O ETL possui a interface interna `IDataIntegration` para sub-módulos de dados.
-- Cada integração declara chave, propriedade JSON, frequência de atualização e versão de schema.
-- O estado de cada integração é publicado via rclone em `files/integrations/state/{module}/hashes.json`; módulos segmentados também persistem a lista e a versão dos segmentos locais.
+- Cada integração declara chave, frequência de atualização, versão de schema e de onde vem o arquivo em `src/sources.rs`, e as colunas do CSV e os campos do JSON em `src/datasets.rs`.
+- O estado de cada integração é publicado via rclone em `files/integrations/state/{module}/hashes.json`; o arquivo guarda a versão da fonte e os Parquets de cada módulo e, nos módulos segmentados, de cada segmento.
 - Integrações geram um ou mais Parquets canônicos com as colunas `cnpj`, `cnpj_prefix`, `payload_json`, `content_hash` e datas de origem/módulo. Datasets grandes podem produzir vários blocos contíguos para o mesmo CNPJ; o índice binário coalesce esses blocos em uma única faixa e o Worker recompõe a coleção.
 - Quando publicadas no BigQuery, as integrações com suporte dedicado geram um Parquet columnar separado, sem `payload_json`.
 - O JSON final sempre inclui a chave das integrações habilitadas; quando o CNPJ não tiver dado naquela integração, o valor fica `null`.
@@ -225,12 +211,15 @@ O ZIP oficial de licitações de dezembro de 2018 (`201812_Licitacoes.zip`) est�
 ## Execução
 
 - Dentro de `src/ETL/Processor`:
-  - `dotnet run pipeline`
-  - `dotnet run pipeline -m YYYY-MM` (opcional)
-  - `dotnet run pipeline --release-id abc123...` (opcional, força o release id remoto)
-  - `dotnet run pipeline --cleanup-on-success` (opcional, remove artefatos locais do dataset após sucesso)
+  - `cargo run --release -- pipeline`
+  - `cargo run --release -- pipeline -m YYYY-MM` (opcional, refaz a base desse mês)
+  - `cargo run --release -- pipeline --release-id abc123...` (opcional, força o release id remoto; repetir o de uma execução que falhou reaproveita o que ficou pronto)
+  - `cargo run --release -- pipeline --cleanup-on-success` (opcional, remove downloads e CSVs após sucesso)
+  - `cargo run --release -- --help` para as demais opções
 
-Sem `-m`, o pipeline escolhe o mês mais recente publicado no share WebDAV da Receita.
+Sem `-m`, o pipeline processa a base do mês corrente, se a Receita já a tiver publicado, e os módulos que mudaram. A Receita envia os arquivos aos poucos, então uma base nova só entra no ciclo seguinte àquele em que apareceu, e se a lista de arquivos não tiver mudado; com `-m`, entra na hora. Se não houver nada novo, termina com o código `10`.
+
+Repetir um release que já está no ar não refaz nada: o comando termina com sucesso, para que o `deploy.sh` conclua o que faltou.
 
 Quando `BigQuery.Enabled=true`, o pipeline carrega 1 tabela por módulo: `receita`, `cno`, `rntrc` e futuras integrações que publiquem um Parquet canônico. `receita`, `cno` e `rntrc` são carregadas a partir de Parquets colunares, sem `payload_json`. A carga acontece após shards/ZIPs serem gerados e antes do `info.json` e do estado de integração serem publicados, para falhar o release antes de marcá-lo como concluído.
 
@@ -269,9 +258,10 @@ A página é implementada em React + TypeScript e continua sendo 100% estática 
   - valida `/info`, um CNPJ canônico e o mesmo CNPJ mascarado
   - remove o release antigo do bucket só depois da validação
 - `--month YYYY-MM` reprocessa a base da Receita dessa competência e mantém os módulos já publicados. O `info.json` publicado é obrigatório, exceto com `--ignore-published-info`, que refaz todos os módulos e serve para o primeiro release em um storage vazio.
+- `--lgpd` aplica o `lgpd.json` ao release já publicado, sem refazer a base (veja [LGPD](#lgpd)).
 
 ## Contribuição
 
 - Abra issues para discutir mudanças.
 - Faça fork, crie uma branch descritiva e envie PR.
-- Mantenha commits pequenos e o projeto compilando (`dotnet build`).
+- Mantenha commits pequenos e o projeto compilando (`cargo test` em `src/ETL/Processor`).

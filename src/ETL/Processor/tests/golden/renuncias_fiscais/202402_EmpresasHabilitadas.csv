@@ -1,0 +1,18 @@
+"cnpj";"razao_social";"nome_fantasia";"codigo_cnae";"cnae";municipio;"uf";"beneficio";"base_legal";"descricao";"inicio";"fim"
+"12ABC34501DE35";"a,b";"l1
+l2";"x ""y"" z";"l1
+l2";  esp ;"true";"x ""y"" z";"x ""y"" z";"a;b";"Sim";"SÃO JOÃO"
+"02741576345753";"x ""y"" z";"<&'>";"\barra\";01;0057;"Ação | pipe";"€ – “q”";"a;b";"l1
+l2";"x ""y"" z";"€ – “q”"
+"18.724.467/0084-70";;"0";"";"tab	fim";"";"Sim";"SÃO JOÃO";"0";"l1
+l2";"x ""y"" z";"01"
+"40079531597582";"A";"";"a,b";tab	fim;\barra\;"";"true";"€ – “q”";"<&'>";"SÃO JOÃO";"Ação | pipe"
+"A2ABC34501DE35";"Sim";"é";"0";"Ação | pipe";"A";"";"";"";"";"";"l1
+l2"
+"40.079.531/5975-82";"Sim";"";"";"";"a;b";"€ – “q”";"l1
+l2";"01";"x ""y"" z";"l1
+l2";0057
+"13779486358855";"l1
+l2";"SÃO JOÃO";"0057";"";"b";\barra\;"x ""y"" z";"01";"é";"Sim";<&'>
+"A2.ABC.345/01DE-35";"S";"A";"";"Sim";"\barra\";"0057";"tab	fim";"tab	fim";"0";"SÃO JOÃO";""
+"47.299.005/9324-02";"<&'>";"\barra\";"x ""y"" z";"é";A;"  esp ";"";"true";"Sim";"";<&'>

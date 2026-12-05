@@ -1,0 +1,11 @@
+"numero_contrato";"codigo_orgao_superior";"nome_orgao_superior";"codigo_orgao";"nome_orgao";codigo_ug;"nome_ug";numero_apostilamento;descricao;"valor";"data_inclusao";situacao
+K1;"<&'>";"  esp ";K2;"\barra\";"K1";"é";"SÃO JOÃO";"l1
+l2";tab	fim;"S";"é"
+"K3";"0057";;K1;"";"K2";SÃO JOÃO;"Sim";"S";"true";"l1
+l2";"a,b"
+K3;"Ação | pipe";"SÃO JOÃO";"K2";b;"K2";"a;b";\barra\;"\barra\";"l1
+l2";b;"0"
+"K2";"0";"SÃO JOÃO";"K1";  esp ;K1;"  esp ";"SÃO JOÃO";"  esp ";"tab	fim";"Ação | pipe";"true"
+"";"Ação | pipe";"SÃO JOÃO";K1;"<&'>";"K1";"l1
+l2";"S";"S";"  esp ";;"\barra\"
+K3;"01";"";"K2";"";"K2";true;  esp ;"SÃO JOÃO";"x ""y"" z";"Ação | pipe";"a,b"

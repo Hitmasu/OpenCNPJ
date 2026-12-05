@@ -1,0 +1,24 @@
+"chave";"modelo";"serie";"numero";"natureza_operacao";"data_emissao";"cnpj_emitente";"razao_social_emitente";inscricao_estadual_emitente;uf_emitente;municipio_emitente;"codigo_orgao_superior_destinatario";"orgao_superior_destinatario";"codigo_orgao_destinatario";"orgao_destinatario";"cnpj_destinatario";nome_destinatario;"uf_destinatario";"indicador_ie_destinatario";destino_operacao;"consumidor_final";"presenca_comprador";"numero_produto";"descricao_produto";"codigo_ncm";tipo_ncm;"cfop";"quantidade";"unidade";valor_unitario;"valor_total"
+"K1";"true";"é";"";"l1
+l2";"true";"40079531597582";"Sim";"b";"l1
+l2";;"0057";"";"<&'>";01;47299005932402;<&'>;"";"0";"é";"01";"x ""y"" z";"01";"Ação | pipe";Ação | pipe;"a,b";"x ""y"" z";;;"0057";"l1
+l2"
+"K2";"x ""y"" z";"";"b";"é";"tab	fim";"18724467008470";"<&'>";"<&'>";"€ – “q”";"b";Ação | pipe;"x ""y"" z";"l1
+l2";"";"18724467008470";"x ""y"" z";"0";"0057";"a;b";"SÃO JOÃO";"";"true";"Sim";"S";"";"SÃO JOÃO";"S";"a,b";"Sim";"01"
+"K3";"0057";"\barra\";Ação | pipe;<&'>;"Sim";"12.ABC.345/01DE-35";tab	fim;"Sim";"S";"S";"";"l1
+l2";"\barra\";"l1
+l2";"47299005932402";"Sim";;"";"x ""y"" z";"a,b";"<&'>";"01";"a;b";"Sim";"";"0";"SÃO JOÃO";"x ""y"" z";"0057";
+K3;"S";"<&'>";"";"€ – “q”";"01";"02741576345753";"true";"true";"  esp ";"a;b";"true";"a;b";"\barra\";"€ – “q”";"02741576345753";"0057";"  esp ";"a,b";"a;b";"Ação | pipe";"Ação | pipe";"A";"é";S;"x ""y"" z";"tab	fim";"01";"<&'>";"0057";"x ""y"" z"
+"K1";Sim;S;"<&'>";"tab	fim";"\barra\";"47299005932402";"true";"l1
+l2";"a;b";"<&'>";"";"SÃO JOÃO";"tab	fim";"\barra\";"44222420856198";"x ""y"" z";"é";"l1
+l2";"0057";"l1
+l2";"l1
+l2";"01";;"0057";"é";"0";"l1
+l2";"Sim";"0";"\barra\"
+"K1";"\barra\";"x ""y"" z";SÃO JOÃO;"a;b";"0";"A2.ABC.345/01DE-35";b;"b";"0057";b;"";"Ação | pipe";"Sim";"x ""y"" z";"***.123.456-**";"";"";"0";"a,b";"l1
+l2";"tab	fim";"é";"Sim";é;"S";Sim;"Ação | pipe";"S";"Sim";é
+K3;b;"\barra\";"\barra\";A;Sim;"12.ABC.345/01DE-35";"\barra\";A;€ – “q”;"SÃO JOÃO";"a,b";é;"<&'>";"";"44.222.420/8561-98";Ação | pipe;"  esp ";"b";"a;b";"  esp ";"x ""y"" z";"";"€ – “q”";"tab	fim";Ação | pipe;"true";"SÃO JOÃO";"  esp ";"b";"Ação | pipe"
+"";tab	fim;"a;b";"";"b";"l1
+l2";12.ABC.345/01DE-35;"0057";"tab	fim";"tab	fim";"  esp ";"b";"SÃO JOÃO";"Ação | pipe";"x ""y"" z";"13.779.486/3588-55";"a;b";"true";"x ""y"" z";"Sim";"a,b";"S";"a;b";"  esp ";"";"";"b";"x ""y"" z";"";"a;b";"\barra\"
+"K3";"b";"0";"S";"SÃO JOÃO";"é";18.724.467/0084-70;"tab	fim";"";"l1
+l2";"01";"\barra\";"S";"SÃO JOÃO";€ – “q”;02741576345753;"tab	fim";"S";"";"Ação | pipe";"a;b";"a;b";"";"01";"<&'>";"01";"€ – “q”";"x ""y"" z";"S";"€ – “q”";"01"

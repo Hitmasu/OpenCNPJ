@@ -190,7 +190,6 @@ if ! [[ "$CHECK_INTERVAL_SECONDS" =~ ^[0-9]+$ ]] || [[ "$CHECK_INTERVAL_SECONDS"
 fi
 
 require_command node
-require_command dotnet
 require_command npx
 require_command base64
 
@@ -249,6 +248,13 @@ else
 fi
 
 log "rclone remoto '${RCLONE_REMOTE_NAME}:' validado"
+
+if [[ $# -gt 0 ]]; then
+  log "Executando um único deploy: $*"
+  "${DEPLOY_SCRIPT}" "$@"
+  exit 0
+fi
+
 log "Iniciando loop horário (${CHECK_INTERVAL_SECONDS}s)"
 
 while true; do

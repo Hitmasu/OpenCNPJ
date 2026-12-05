@@ -1,4 +1,11 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0
+# bookworm: a glibc de quem compila não pode ser mais nova que a da imagem final.
+FROM rust:1.100-slim-bookworm AS etl
+WORKDIR /app/src/ETL/Processor
+COPY lgpd.json /app/
+COPY src/ETL/Processor .
+RUN cargo build --release --locked
+
+FROM ubuntu:24.04
 
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=America/Sao_Paulo
@@ -11,6 +18,7 @@ RUN apt-get update \
         curl \
         gnupg \
         perl \
+        tzdata \
         unzip \
     && mkdir -p /etc/apt/keyrings \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
@@ -53,11 +61,9 @@ COPY . .
 
 RUN chmod +x /app/src/scripts/deploy.sh /app/src/scripts/docker-entrypoint.sh \
     && npm ci --prefix /app/src/Worker \
-    && ln -sf /app/src/Worker/node_modules/.bin/wrangler /usr/local/bin/wrangler \
-    && dotnet publish /app/src/ETL/Processor/CNPJExporter.csproj -c Release -o /app/etl-bin
+    && ln -sf /app/src/Worker/node_modules/.bin/wrangler /usr/local/bin/wrangler
 
-# Roda o ETL já compilado: `dotnet run` recompila a cada ciclo e mantém o SDK e os nós do MSBuild
-# residentes (~6 GB) durante o pipeline inteiro.
-ENV OPENCNPJ_ETL_BINARY=/app/etl-bin/CNPJExporter
+COPY --from=etl /app/src/ETL/Processor/target/release/opencnpj-etl /usr/local/bin/
+ENV OPENCNPJ_ETL_BINARY=/usr/local/bin/opencnpj-etl
 
 ENTRYPOINT ["/app/src/scripts/docker-entrypoint.sh"]

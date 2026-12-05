@@ -1,0 +1,24 @@
+"cno",codigo_pais,"nome_pais",data_inicio,"data_inicio_responsabilidade","data_registro",cno_vinculado,"cep","ni_responsavel","qualificacao_responsavel","nome",codigo_municipio,"nome_municipio","tipo_logradouro","logradouro","numero_logradouro","bairro","estado","caixa_postal","complemento",unidade_medida,"area_total","situacao","data_situacao","nome_empresarial","codigo_localizacao"
+"K1",b,"\barra\","Ação | pipe",Sim,Sim,"","é","47.299.005/9324-02","l1
+l2","","<&'>","<&'>","<&'>","Sim","01","","A","SÃO JOÃO","","01","<&'>","","","Ação | pipe","A"
+"","S",  esp ,"tab	fim",0,"","l1
+l2","x ""y"" z","18724467008470","SÃO JOÃO","0057","A","l1
+l2","l1
+l2","a;b","",S,"\barra\","a;b","0057",SÃO JOÃO,"0","  esp ","true","<&'>","S"
+"K2",  esp ,"a,b","true","é",? ? ?q?,"a;b","x ""y"" z","40.079.531/5975-82","a,b","tab	fim","b","","tab	fim",tab	fim,"x ""y"" z",0,"A",A,"a;b","a;b","é",é,"","l1
+l2","a,b"
+"K2","\barra\",Ação | pipe,"l1
+l2","<&'>","<&'>","","S","13779486358855","b","a;b","","true","01","","a,b","",A,"S",,"true","  esp ",b,"é","0",  esp 
+"",0057,"tab	fim","S","tab	fim","<&'>","\barra\",Sim,"111111111111111","x ""y"" z","b","0","SÃO JOÃO","","A","l1
+l2","","  esp ","0","","0057","? ? ?q?","true","<&'>","Sim",""
+"K3","x ""y"" z","0057","l1
+l2","0057","\barra\","  esp ","a,b","A2ABC34501DE35","SÃO JOÃO",01,"  esp ","a;b","SÃO JOÃO","",\barra\,"0057",,"l1
+l2","a;b","  esp ","","","S","","<&'>"
+"K3","SÃO JOÃO","<&'>","0057","l1
+l2","\barra\",\barra\,"a,b","18.724.467/0084-70",A,"a;b","  esp ","0057","x ""y"" z","true","0057","01","",true,"l1
+l2","é","a;b","a;b","true","\barra\",0
+"K3","","","é","","01","é","Ação | pipe","a2abc34501de35","\barra\","x ""y"" z","a;b","S","","  esp ","","? ? ?q?",01,"0",,"? ? ?q?","SÃO JOÃO","SÃO JOÃO","é","  esp ",""
+"","S","Ação | pipe","","SÃO JOÃO","l1
+l2","","b","40079531597582","0","A","\barra\","tab	fim","l1
+l2","A","l1
+l2","Ação | pipe","0","b","0057","0","01","SÃO JOÃO","true",  esp ,"0"

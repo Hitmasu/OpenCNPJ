@@ -17,16 +17,19 @@ PENDING_RELEASE_FILE="${ETL_DIR}/cnpj_shards/.pending-release-id"
 MONTH=""
 IGNORE_PUBLISHED_INFO="false"
 RELEASE_ID="${OPENCNPJ_RELEASE_ID:-}"
-RESUME_EXISTING_RELEASE="false"
 BASE_URL="${OPENCNPJ_BASE_URL:-}"
 VALIDATE_CNPJ="${OPENCNPJ_VALIDATE_CNPJ:-$DEFAULT_VALIDATE_CNPJ}"
 CLEANUP_ON_SUCCESS="false"
 SKIP_DELETE_OLD="false"
+LGPD_ONLY="false"
 
 usage() {
   cat <<'EOF'
 Uso:
   src/script/deploy.sh [--month YYYY-MM] [--ignore-published-info] [--release-id ID] [--base-url URL] [--validate-cnpj CNPJ] [--cleanup-on-success] [--skip-delete-old]
+  src/script/deploy.sh --lgpd [--base-url URL] [--validate-cnpj CNPJ]
+
+  --lgpd aplica o lgpd.json ao release já publicado (API, BigQuery e ZIP), sem refazer a base.
 
 Fluxo:
   1. Gera um release id curto
@@ -69,6 +72,10 @@ while [[ $# -gt 0 ]]; do
       SKIP_DELETE_OLD="true"
       shift
       ;;
+    --lgpd)
+      LGPD_ONLY="true"
+      shift
+      ;;
     --help|-h)
       usage
       exit 0
@@ -109,7 +116,7 @@ require_executable() {
   require_command "$executable"
 }
 
-require_command dotnet
+[[ -n "${OPENCNPJ_ETL_BINARY:-}" ]] || require_command cargo
 require_command node
 require_command npx
 require_command curl
@@ -131,77 +138,16 @@ read_pending_release_id() {
   fi
 }
 
-discover_resumable_release_id() {
-  local modules_root="${ETL_DIR}/cnpj_shards/shards/modules"
-  [[ -d "$modules_root" ]] || return 0
-
-  declare -A completed_artifacts=()
-  local zip_path candidate
-  while IFS= read -r zip_path; do
-    candidate="$(basename "$(dirname "$zip_path")")"
-    [[ "$candidate" =~ ^[a-f0-9]{16}$ ]] || continue
-    if find "${ETL_DIR}/cnpj_shards" \
-        -path "*/releases/${candidate}/info.json" \
-        -type f -print -quit 2>/dev/null | grep -q .; then
-      continue
-    fi
-    completed_artifacts["$candidate"]=$(( ${completed_artifacts["$candidate"]:-0} + 1 ))
-  done < <(
-    find "$modules_root" \
-      -type f \
-      -name data.zip \
-      -path '*/releases/*/data.zip' \
-      -mtime -14 \
-      -print 2>/dev/null
-  )
-
-  local best="" best_count=0 count
-  for candidate in "${!completed_artifacts[@]}"; do
-    count="${completed_artifacts["$candidate"]}"
-    if (( count > best_count )); then
-      best="$candidate"
-      best_count="$count"
-    fi
-  done
-
-  if [[ -n "$best" ]]; then
-    printf '%s\n' "$best"
-  fi
-}
-
+# Mês da pasta em que o ETL gravou o info.json deste release.
 resolve_dataset_key() {
-  if [[ -n "$MONTH" ]]; then
-    printf '%s\n' "$MONTH"
-    return
-  fi
-
-  local release_info
-  while IFS= read -r release_info; do
-    local dataset_dir
-    dataset_dir="$(basename "$(dirname "$(dirname "$release_info")")")"
-    if [[ "$dataset_dir" =~ ^[0-9]{4}-[0-9]{2}$ ]]; then
-      printf '%s\n' "$dataset_dir"
-      return
-    fi
-  done < <(find "${ETL_DIR}/cnpj_shards" -path "*/releases/${RELEASE_ID}/info.json" -type f 2>/dev/null | sort)
-
-  local latest=""
-  local candidate
-  for candidate in "${ETL_DIR}/cnpj_shards"/*; do
-    [[ -d "$candidate" ]] || continue
-    local name
-    name="$(basename "$candidate")"
-    [[ "$name" =~ ^[0-9]{4}-[0-9]{2}$ ]] || continue
-    if [[ -z "$latest" || "$name" > "$latest" ]]; then
-      latest="$name"
-    fi
-  done
-  if [[ -z "$latest" ]]; then
-    echo "Não foi possível determinar o dataset gerado em ${ETL_DIR}/cnpj_shards" >&2
+  local info
+  info="$(ls -t "${ETL_DIR}"/cnpj_shards/[0-9]*/releases/"${RELEASE_ID}"/info.json 2>/dev/null | head -n 1 || true)"
+  if [[ -z "$info" ]]; then
+    echo "info.json do release ${RELEASE_ID} não encontrado em ${ETL_DIR}/cnpj_shards" >&2
     exit 1
   fi
 
-  printf '%s\n' "$latest"
+  basename "$(dirname "$(dirname "$(dirname "$info")")")"
 }
 
 read_config_value() {
@@ -369,7 +315,8 @@ copy_worker_assets() {
   rm -rf "${WORKER_ASSETS_DIR}"
   mkdir -p "${WORKER_ASSETS_SHARDS_DIR}"
   cp "$source_info" "${WORKER_ASSETS_FILES_DIR}/info.json"
-  if [[ -d "$source_shards" ]]; then
+  # Um release só de módulos pode ter aqui os índices de uma base que não chegou a ser publicada.
+  if [[ -d "$source_shards" && "$(json_field "$(<"$source_info")" "storage_release_id")" == "$release_id" ]]; then
     find "$source_shards" -maxdepth 1 -type f -name '*.index.bin' -exec cp {} "${WORKER_ASSETS_SHARDS_DIR}/" \;
   fi
 
@@ -460,18 +407,7 @@ cleanup_dataset_artifacts() {
     fi
   done
 
-  if [[ -n "$data_dir" && -d "${data_dir}/integrations" ]]; then
-    find "${data_dir}/integrations" -mindepth 1 -maxdepth 1 ! -name '_state' -exec rm -rf {} +
-    find "${data_dir}/integrations" -mindepth 1 -maxdepth 1 -type f -delete
-  fi
-
-  local duckdb_in_memory
-  duckdb_in_memory="$(read_config_value "DuckDb.UseInMemory" 2>/dev/null || printf 'false')"
-  if [[ "$duckdb_in_memory" != "true" ]]; then
-    rm -f "${ETL_DIR}/cnpj.duckdb"
-  fi
-
-  rm -rf "${ETL_DIR}/temp"
+  [[ -z "$data_dir" ]] || rm -rf "${data_dir}/integrations"
 }
 
 validate_endpoint() {
@@ -546,7 +482,11 @@ validate_endpoint() {
 deploy_worker() {
   local deploy_output
   pushd "$WORKER_DIR" >/dev/null
-  deploy_output="$(npx wrangler deploy 2>&1)"
+  # O set -e não vale dentro de $(deploy_worker).
+  if ! deploy_output="$(npx wrangler deploy 2>&1)"; then
+    printf '%s\n' "$deploy_output" >&2
+    exit 1
+  fi
   popd >/dev/null
 
   printf '%s\n' "$deploy_output" >&2
@@ -706,23 +646,30 @@ require_bigquery_command_if_enabled
 RCLONE_EXECUTABLE="$(resolve_rclone_executable)"
 require_executable "$RCLONE_EXECUTABLE"
 
+# Duas execuções simultâneas perderiam dados: cada uma lê o info.json no início e o regrava no fim.
+mkdir -p "${ETL_DIR}/cnpj_shards"
+if command -v flock >/dev/null 2>&1; then
+  exec 9>"${ETL_DIR}/cnpj_shards/.deploy.lock"
+  if ! flock -n 9; then
+    echo "Outro deploy está em andamento neste diretório; pare-o antes de continuar." >&2
+    exit 1
+  fi
+fi
+
+if [[ "$LGPD_ONLY" == "true" ]]; then
+  PUBLISHED_INFO="$("$RCLONE_EXECUTABLE" cat "$(resolve_rclone_remote_base)/info.json")"
+  RELEASE_ID="$(json_field "$PUBLISHED_INFO" "storage_release_id")"
+  # O release pendente do pipeline precisa sobreviver a este deploy para ser retomado depois.
+  PENDING_RELEASE_FILE="$(mktemp)"
+fi
+
 if [[ -z "$RELEASE_ID" ]]; then
   RELEASE_ID="$(read_pending_release_id)"
   if [[ -n "$RELEASE_ID" ]]; then
-    RESUME_EXISTING_RELEASE="true"
     log "Retomando release pendente: ${RELEASE_ID}"
   else
-    RELEASE_ID="$(discover_resumable_release_id)"
-    if [[ -n "$RELEASE_ID" ]]; then
-      RESUME_EXISTING_RELEASE="true"
-      log "Release incompleto encontrado para retomada: ${RELEASE_ID}"
-    else
-      RELEASE_ID="$(generate_release_id)"
-    fi
+    RELEASE_ID="$(generate_release_id)"
   fi
-elif find "${ETL_DIR}/cnpj_shards/shards/modules" \
-    -type d -path "*/releases/${RELEASE_ID}" -print -quit 2>/dev/null | grep -q .; then
-  RESUME_EXISTING_RELEASE="true"
 fi
 mkdir -p "$(dirname "$PENDING_RELEASE_FILE")"
 printf '%s\n' "$RELEASE_ID" > "$PENDING_RELEASE_FILE"
@@ -738,14 +685,14 @@ if [[ -n "$OLD_RELEASE_ID" ]]; then
 fi
 
 PIPELINE_ARGS=(pipeline --release-id "$RELEASE_ID")
-if [[ "$RESUME_EXISTING_RELEASE" == "true" ]]; then
-  PIPELINE_ARGS+=(--resume-existing-release)
-fi
 if [[ -n "$MONTH" ]]; then
   PIPELINE_ARGS+=(--month "$MONTH")
 fi
 if [[ "$IGNORE_PUBLISHED_INFO" == "true" ]]; then
   PIPELINE_ARGS+=(--ignore-published-info)
+fi
+if [[ "$LGPD_ONLY" == "true" ]]; then
+  PIPELINE_ARGS=(lgpd)
 fi
 
 log "Executando ETL"
@@ -754,7 +701,7 @@ set +e
 if [[ -n "${OPENCNPJ_ETL_BINARY:-}" ]]; then
   "$OPENCNPJ_ETL_BINARY" "${PIPELINE_ARGS[@]}"
 else
-  dotnet run "${PIPELINE_ARGS[@]}"
+  cargo run --release -- "${PIPELINE_ARGS[@]}"
 fi
 PIPELINE_EXIT_CODE=$?
 set -e

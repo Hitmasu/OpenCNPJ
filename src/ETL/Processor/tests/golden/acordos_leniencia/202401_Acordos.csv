@@ -1,0 +1,18 @@
+"id_acordo";cnpj_sancionado;"razao_social_receita";"nome_fantasia_receita";data_inicio;"data_fim";"situacao";"data_informacao";"numero_processo";"termos_acordo";"orgao_sancionador"
+"K1";"A2ABC34501DE35";S;"l1
+l2";"  esp ";01;"\barra\";"a;b";"K1";"A";"<&'>"
+"K1";12ABC34501DE35;"l1
+l2";"x ""y"" z";Ação | pipe;"true";"l1
+l2";"true";"";true;"tab	fim"
+"K2";13779486358855;"0057";"A";\barra\;"";"Sim";"";"K2";"SÃO JOÃO";€ – “q”
+"";"18724467008470";"A";"0057";  esp ;"A";"  esp ";"true";"K3";  esp ;"a,b"
+"K3";"A2ABC34501DE35";;01;"S";"";"0";"€ – “q”";"K3";"SÃO JOÃO";Ação | pipe
+"K3";"47299005932402";tab	fim;0;"  esp ";"true";;"0057";"K1";"";"0057"
+K1;"47299005932402";"\barra\";"tab	fim";"01";"";"é";"tab	fim";"K1";"S";"é"
+"K1";"a2abc34501de35";"01";"";"x ""y"" z";"\barra\";tab	fim;"l1
+l2";"K2";0057;SÃO JOÃO
+"K1";"12abc34501de35";"true";"0";"tab	fim";"\barra\";"a,b";Ação | pipe;"K3";"";""
+"K1";13779486358855;"a,b";"  esp ";"01";"€ – “q”";"0057";"Ação | pipe";"K1";"A";""
+"K2";"02741576345753";"SÃO JOÃO";"€ – “q”";"01";é;"a,b";"a;b";K2;b;"a,b"
+"";"18724467008470";"€ – “q”";"l1
+l2";"01";"A";"01";"\barra\";"K3";"€ – “q”";"true"
