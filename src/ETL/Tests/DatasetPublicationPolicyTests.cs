@@ -12,7 +12,7 @@ public sealed class DatasetPublicationPolicyTests
         var currentMonth = DatasetPublicationPolicy.GetCurrentMonth();
         var previousMonth = DateTimeOffset.Now.AddMonths(-1).ToString("yyyy-MM");
         var nextMonth = DateTimeOffset.Now.AddMonths(1).ToString("yyyy-MM");
-        var result = DatasetPublicationPolicy.TrySelectMonthToProcess(null, [previousMonth, currentMonth, nextMonth], out var selectedMonth, out var latestAvailableMonth);
+        var result = DatasetPublicationPolicy.TrySelectMonthToProcess(null, [previousMonth, currentMonth, nextMonth], true, out var selectedMonth, out var latestAvailableMonth);
 
         Assert.IsTrue(result);
         Assert.AreEqual(currentMonth, selectedMonth);
@@ -22,7 +22,7 @@ public sealed class DatasetPublicationPolicyTests
     [TestMethod]
     public void TrySelectMonthToProcess_WithRequestedMonth_UsesExactMonth()
     {
-        var result = DatasetPublicationPolicy.TrySelectMonthToProcess("2026-03", ["2026-02", "2026-03"], out var selectedMonth, out var latestAvailableMonth);
+        var result = DatasetPublicationPolicy.TrySelectMonthToProcess("2026-03", ["2026-02", "2026-03"], true, out var selectedMonth, out var latestAvailableMonth);
 
         Assert.IsTrue(result);
         Assert.AreEqual("2026-03", selectedMonth);
@@ -34,12 +34,35 @@ public sealed class DatasetPublicationPolicyTests
     {
         var currentMonth = DatasetPublicationPolicy.GetCurrentMonth();
         var previousMonth = DateTimeOffset.Now.AddMonths(-1).ToString("yyyy-MM");
-        var result = DatasetPublicationPolicy.TrySelectMonthToProcess(null, [previousMonth], out var selectedMonth, out var latestAvailableMonth);
+        var result = DatasetPublicationPolicy.TrySelectMonthToProcess(null, [previousMonth], true, out var selectedMonth, out var latestAvailableMonth);
 
         Assert.IsFalse(result);
         Assert.IsNull(selectedMonth);
         Assert.AreEqual(previousMonth, latestAvailableMonth);
         Assert.AreNotEqual(currentMonth, latestAvailableMonth);
+    }
+
+    [TestMethod]
+    public void TrySelectMonthToProcess_WithoutPublishedDataset_UsesLatestAvailableMonth()
+    {
+        var currentMonth = DatasetPublicationPolicy.GetCurrentMonth();
+        var previousMonth = DateTimeOffset.Now.AddMonths(-1).ToString("yyyy-MM");
+        var olderMonth = DateTimeOffset.Now.AddMonths(-2).ToString("yyyy-MM");
+        var result = DatasetPublicationPolicy.TrySelectMonthToProcess(null, [olderMonth, previousMonth], false, out var selectedMonth, out var latestAvailableMonth);
+
+        Assert.IsTrue(result, "Storage vazio deve publicar a competência mais recente da Receita.");
+        Assert.AreEqual(previousMonth, selectedMonth);
+        Assert.AreEqual(previousMonth, latestAvailableMonth);
+        Assert.AreNotEqual(currentMonth, selectedMonth);
+    }
+
+    [TestMethod]
+    public void TrySelectMonthToProcess_WithRequestedMonth_IgnoresPublishedDatasetFlag()
+    {
+        var result = DatasetPublicationPolicy.TrySelectMonthToProcess("2026-03", ["2026-02", "2026-03"], false, out var selectedMonth, out _);
+
+        Assert.IsTrue(result);
+        Assert.AreEqual("2026-03", selectedMonth);
     }
 
     [TestMethod]

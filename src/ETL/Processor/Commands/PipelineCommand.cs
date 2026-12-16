@@ -21,11 +21,11 @@ namespace CNPJExporter.Commands;
 public class PipelineSettings : CommandSettings
 {
     [CommandOption("--month|-m")]
-    [Description("Mês (YYYY-MM). Se omitido, processa apenas o mês atual quando ele já estiver disponível na Receita.")]
+    [Description("Mês (YYYY-MM). Se omitido, processa o mês atual quando ele já estiver disponível na Receita; sem info.json publicado (ou com --ignore-published-info), processa a competência mais recente disponível.")]
     public string? Month { get; init; }
 
     [CommandOption("--cleanup-on-success")]
-    [Description("Remove artefatos locais do dataset após processamento concluído com sucesso")]
+    [Description("Remove artefatos locais do dataset após processamento concluído com sucesso: downloads, CSVs, Parquets, shards do release e temporários")]
     public bool CleanupOnSuccess { get; init; }
 
     [CommandOption("--release-id")]
@@ -88,7 +88,7 @@ public sealed class PipelineCommand : AsyncCommand<PipelineSettings>
                 AppConfig.Current.Downloader.ParallelDownloads);
             var availableMonths = await downloader.GetAvailableMonthsAsync();
 
-            if (!DatasetPublicationPolicy.TrySelectMonthToProcess(settings.Month, availableMonths, out var monthToProcess, out var latestAvailableMonth))
+            if (!DatasetPublicationPolicy.TrySelectMonthToProcess(settings.Month, availableMonths, publishedInfo is not null, out var monthToProcess, out var latestAvailableMonth))
             {
                 if (integrations.Count == 0)
                 {
@@ -220,9 +220,9 @@ public sealed class PipelineCommand : AsyncCommand<PipelineSettings>
 
         if (settings.CleanupOnSuccess)
         {
-            AnsiConsole.MarkupLine($"[cyan]{totalSteps}/{totalSteps} Removendo insumos locais de {selectedMonth}...[/]");
-            await LocalArtifactCleaner.CleanupDatasetArtifactsAsync(selectedMonth);
-            AnsiConsole.MarkupLine($"[green]✓ Insumos locais de {selectedMonth} removidos[/]");
+            AnsiConsole.MarkupLine($"[cyan]{totalSteps}/{totalSteps} Removendo artefatos locais de {selectedMonth} (inclui Parquet e shards do release)...[/]");
+            await LocalArtifactCleaner.CleanupDatasetArtifactsAsync(selectedMonth, releaseId);
+            AnsiConsole.MarkupLine($"[green]✓ Artefatos locais de {selectedMonth} removidos[/]");
         }
 
         AnsiConsole.MarkupLine("[green]✅ Pipeline completo concluído![/]");

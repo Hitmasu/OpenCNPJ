@@ -9,6 +9,7 @@ internal static class DatasetPublicationPolicy
     public static bool TrySelectMonthToProcess(
         string? requestedMonth,
         IReadOnlyCollection<string> availableMonths,
+        bool hasPublishedDataset,
         out string? selectedMonth,
         out string latestAvailableMonth)
     {
@@ -30,6 +31,14 @@ internal static class DatasetPublicationPolicy
         if (availableMonths.Contains(currentMonth, StringComparer.Ordinal))
         {
             selectedMonth = currentMonth;
+            return true;
+        }
+
+        // Storage vazio (primeira carga, DR, ambiente novo): sem info.json não há competência publicada
+        // para comparar, então a carga usa a mais recente que a Receita publicou.
+        if (!hasPublishedDataset)
+        {
+            selectedMonth = latestAvailableMonth;
             return true;
         }
 

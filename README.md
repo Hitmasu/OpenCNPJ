@@ -174,7 +174,9 @@ Não há variável de ambiente específica para `Rclone.Executable`; configure o
 - `parquet_data/integrations/{dataset}/segments/{YYYY|YYYY-MM}/{source_version}/part-*.parquet`: partes canônicas dos módulos históricos do Portal da Transparência.
 - `cnpj_shards/YYYY-MM/releases/{release_id}/shards`: shards locais `*.ndjson` e `*.index.bin` do release atual.
 
-Os artefatos locais não são apagados automaticamente, exceto quando o pipeline é executado com `--cleanup-on-success`. Nesse modo, o cleanup remove downloads, CSVs extraídos e temporários, mas preserva Parquets e releases locais para permitir recomposição incremental.
+Os artefatos locais não são apagados automaticamente, exceto quando o pipeline é executado com `--cleanup-on-success`. Nesse modo, depois do upload confirmado, o cleanup remove `downloads/YYYY-MM`, `extracted_data/YYYY-MM`, `parquet_data/YYYY-MM`, `cnpj_shards/YYYY-MM/releases/{release_id}` (shards, ZIP e `info.json` locais), `cnpj.duckdb`, `temp/` e os insumos das integrações. Sobram só arquivos pequenos (`config.json` e `extracted_data/integrations/_state`), então cargas mensais não acumulam cópia dos shards em `work/` — na carga de 2026-11 isso libera ~130 GB (≈125 GB de shards + ≈6 GB de Parquet).
+
+O cleanup é incompatível com retomada: `--resume-existing-release` reaproveita justamente os shards, ZIPs e Parquets locais que o `--cleanup-on-success` apaga. Se a retomada ainda estiver pendente, rode sem `--cleanup-on-success` e reserve os ~130 GB do mês; com `--cleanup-on-success` nada fica reservado entre competências.
 
 ## LGPD
 
@@ -230,7 +232,7 @@ O ZIP oficial de licitações de dezembro de 2018 (`201812_Licitacoes.zip`) est�
   - `dotnet run pipeline --release-id abc123...` (opcional, força o release id remoto)
   - `dotnet run pipeline --cleanup-on-success` (opcional, remove artefatos locais do dataset após sucesso)
 
-Sem `-m`, o pipeline escolhe o mês mais recente publicado no share WebDAV da Receita.
+Sem `-m`, o pipeline usa o mês corrente quando ele já está no share WebDAV da Receita. Sem `info.json` publicado (storage vazio, primeira carga ou DR) — ou com `--ignore-published-info` —, ele publica a competência mais recente que a Receita disponibilizou.
 
 Quando `BigQuery.Enabled=true`, o pipeline carrega 1 tabela por módulo: `receita`, `cno`, `rntrc` e futuras integrações que publiquem um Parquet canônico. `receita`, `cno` e `rntrc` são carregadas a partir de Parquets colunares, sem `payload_json`. A carga acontece após shards/ZIPs serem gerados e antes do `info.json` e do estado de integração serem publicados, para falhar o release antes de marcá-lo como concluído.
 
@@ -269,6 +271,7 @@ A página é implementada em React + TypeScript e continua sendo 100% estática 
   - valida `/info`, um CNPJ canônico e o mesmo CNPJ mascarado
   - remove o release antigo do bucket só depois da validação
 - `--month YYYY-MM` reprocessa a base da Receita dessa competência e mantém os módulos já publicados. O `info.json` publicado é obrigatório, exceto com `--ignore-published-info`, que refaz todos os módulos e serve para o primeiro release em um storage vazio.
+- Não passe `--cleanup-on-success` ao ETL quando o `deploy.sh` for rodar na sequência: `copy_worker_assets` e `generate_worker_runtime_info` leem `cnpj_shards/{dataset}/releases/{release_id}/info.json` e copiam os `*.index.bin` do release local, então o deploy para com "info.json não encontrado". O `--cleanup-on-success` do próprio `deploy.sh` roda depois de copiar os assets e é seguro.
 
 ## Contribuição
 
